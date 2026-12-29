@@ -12,6 +12,7 @@ import {
   Settings,
   BrainCircuit,
   FileSearch,
+  Mic,
   LogOut
 } from "lucide-react";
 import { motion } from "framer-motion";
@@ -24,6 +25,7 @@ const studentLinks = [
   { name: "Profile", href: "/student/profile", icon: User },
   { name: "AI Mentor", href: "/ai/chat", icon: BrainCircuit },
   { name: "Resume Auditor", href: "/ai/resume", icon: FileSearch },
+  { name: "Interview", href: "/interview/setup", icon: Mic },
 ];
 
 const hodLinks = [
@@ -49,7 +51,10 @@ export function Sidebar({ role = "student" }: { role?: "student" | "hod" }) {
 
         <nav className="flex-1 space-y-2">
           {links.map((link) => {
-            const isActive = pathname === link.href;
+            const isActive =
+              link.href === "/interview/setup"
+                ? pathname.startsWith("/interview")
+                : pathname === link.href;
             return (
               <Link
                 key={link.href}

@@ -16,4 +16,5 @@ export const studentService = {
   getRecommendations: () => api.get("/student/recommendations"),
   getAnnouncements: () => api.get("/student/announcements"),
   respondAnnouncement: (id: string, data: any) => api.post(`/student/announcements/${id}/respond`, data),
+  getEvidence: () => api.get("/student/evidence"),
 };
