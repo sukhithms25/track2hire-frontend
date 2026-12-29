@@ -11,6 +11,7 @@ import {
   ArrowUpRight,
   Calendar,
   BrainCircuit,
+  Mic,
   Loader2
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -129,6 +130,27 @@ export default function StudentDashboard() {
           </Container>
         ))}
       </section>
+
+      {/* AI Mock Interview CTA */}
+      <Container className="bg-gradient-to-r from-blue-600/20 via-indigo-600/15 to-purple-600/20 border border-blue-500/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="flex items-start gap-4">
+          <div className="p-3 rounded-2xl bg-blue-500/15 text-blue-300 border border-blue-500/20">
+            <Mic className="h-6 w-6" />
+          </div>
+          <div className="space-y-1">
+            <h2 className="text-xl font-bold text-white">Practice with Track2Hire AI Interview</h2>
+            <p className="text-sm text-gray-300 max-w-2xl">
+              Upload your resume and practice role-specific questions grounded in your verified Phase 1 profile, with observable speech-rate and filler-word feedback.
+            </p>
+          </div>
+        </div>
+        <Button className="rounded-xl h-11 px-6 bg-blue-600 hover:bg-blue-500 text-white shrink-0" asChild>
+          <Link href="/interview/setup">
+            Start Mock Interview
+            <ChevronRight className="h-4 w-4 ml-1" />
+          </Link>
+        </Button>
+      </Container>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Active Learning Path */}
